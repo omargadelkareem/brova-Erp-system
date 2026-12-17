@@ -35,6 +35,20 @@ test('track waste, delivery and partial receipts without overpayment', () => {
   assert.equal(advance(partial, 60001), partial)
   const closed = advance(partial, 60000)
   assert.equal(closed.stage, 6)
-  assert.equal(closed.history.reduce((sum, item) => sum + item.payment, 0), data.total)
+  assert.equal(
+    closed.history.reduce((sum, item) => sum + item.payment, 0),
+    data.total,
+  )
   assert.equal(advance(closed, 1), closed)
+})
+
+import { produce, deliver } from '../src/modules/orders/domain/workflow.js'
+test('partial shipping excludes rejects', () => {
+  const printing = { ...advance(approved), qty: 1000 }
+  assert.throws(() => produce(printing, 1000, 20))
+  const ready = produce(printing, 1020, 20, 'قص')
+  const partial = deliver(ready, 600)
+  assert.equal(partial.stage, 4)
+  assert.throws(() => deliver(partial, 401))
+  assert.equal(deliver(partial, 400).stage, 5)
 })

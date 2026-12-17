@@ -11,9 +11,17 @@ export function samples() {
     date.setDate(date.getDate() + i)
     date.setMinutes(date.getMinutes() - date.getTimezoneOffset())
     return {
-      id: 1026 - i, client, product, qty, total: price * 100, stage,
-      paid: stage ? price * 40 : 0, version: 1, approved: stage >= 2 ? 1 : null,
-      waste: stage >= 4 ? 5 : null, due: date.toISOString().slice(0, 10),
+      id: 1026 - i,
+      client,
+      product,
+      qty,
+      total: price * 100,
+      stage,
+      paid: stage ? price * 40 : 0,
+      version: 1,
+      approved: stage >= 2 ? 1 : null,
+      waste: stage >= 4 ? 5 : null,
+      due: date.toISOString().slice(0, 10),
     }
   })
 }
