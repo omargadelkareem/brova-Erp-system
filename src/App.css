@@ -5,9 +5,9 @@ small { margin-inline-start: auto; color: #d4dcfa }
 main { width: min(1250px, 92%); margin: 36px auto }
 header { justify-content: space-between }
 .cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 24px 0 }
-.cards button { text-align: right; padding: 16px 20px; color: #53617b }
+.cards a { text-align: right; padding: 16px 20px; color: #53617b }
 .cards b { display: block; font-size: 28px }
-.cards [aria-pressed=true] { background: #ecebff; border-color: #625bde; color: #3832af }
+
 article, dialog { background: white; border: 1px solid #e1e6ef; border-radius: 17px; overflow: hidden; box-shadow: 0 6px 24px #18234c08 }
 article header { padding: 20px }
 input[type=search] { width: min(100%, 320px) }
@@ -30,8 +30,28 @@ label input { min-width: 0; width: 100% }
 section, p { background: #f5f6fb; padding: 15px; border-radius: 10px }
 @media (max-width: 760px) {
   .cards { grid-template-columns: repeat(2, 1fr); gap: 8px }
-  .cards button { padding: 10px; font-size: 14px }
+  .cards a { padding: 10px; font-size: 14px }
   nav span { display: none }
   main { margin-top: 20px }
   main > header button { font-size: 14px; padding: 8px }
+}
+
+.workspace { display: grid; grid-template-columns: 230px minmax(0, 1fr); min-height: 100vh }
+nav { flex-direction: column; align-items: stretch; padding: 24px 16px; gap: 6px }
+nav b { border: 0; margin-bottom: 24px }
+nav small { margin: auto 10px 0 }
+a { color: inherit; text-decoration: none; padding: 10px 14px; border-radius: 10px }
+nav a:hover, nav a[aria-current] { background: #5149d7 }
+.cards a, select { background: white; border: 1px solid #dce3ec; font: inherit; border-radius: 10px }
+select { padding: 10px }
+.cards a:hover { border-color: #625bde }
+.cards b { color: #3730ab; font-size: clamp(18px, 2vw, 28px) }
+article, main > section { margin-block: 22px }
+.deadline { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; padding: 18px; border-top: 1px solid #eef0f6 }
+.deadline time { margin-inline-start: auto; direction: ltr }
+@media (max-width: 960px) {
+  .workspace { display: block }
+  nav { flex-direction: row; align-items: center; padding: 10px }
+  nav b, nav small { margin: 0 }
+  nav a { padding: 6px 10px }
 }

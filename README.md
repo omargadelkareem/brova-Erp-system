@@ -1,16 +1,21 @@
-# React + Vite
+# بروفة | إدارة المطبعة
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+واجهة عربية React + JavaScript. للتشغيل استخدم `npm ci` ثم `npm run dev`. للفحص استخدم `npm test` و`npm run lint` و`npm run build`.
 
-Currently, two official plugins are available:
+## تنظيم الكود
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- src/app — إطار التطبيق والقائمة. يحدّد App.jsx الشاشة من رابط الصفحة.
+- src/modules/dashboard — مؤشرات الطلبات ومواعيد التسليم.
+- src/modules/orders/domain — قواعد العرض والاعتماد والإنتاج والدفعات. المبالغ بالقروش.
+- src/modules/orders/data — بيانات العرض ومخزن المتصفح. يحتفظ بالمفتاح brova.demo.v1.
+- src/modules/orders/hooks — قراءة الطلبات وحفظها وإظهار أخطاء التخزين.
+- src/modules/orders/components — جدول الطلبات ونافذة الإجراءات.
+- src/modules/finance — مستحقات الطلبات المسلّمة.
+- src/shared — تنسيق المبالغ وتحويلها.
+- tests — اختبارات قواعد الطلب عبر Node.
 
-## React Compiler
+## تجربة طلب
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+من عروض الأسعار أنشئ عرضًا بقيمة 1500 جنيه ثم افتحه وسجّل 500 جنيه عربونًا. من البروفات اعتمد النسخة ثم أضف نسخة جديدة. تأكد من اختفاء الطلب من الإنتاج حتى تعتمد النسخة الجديدة. ابدأ الإنتاج وسجّل الهالك ثم أكّد التسليم. حصّل 400 جنيه وتحقق من بقاء 600 جنيه في التحصيل.
 
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+الاعتماد محاكاة محلية. البيانات التجريبية والطلبات الجديدة محفوظة في نفس المتصفح. سجل العمليات يبدأ من التعديلات الجديدة. لا يوجد خادم أو صلاحيات أو مزامنة بين الموظفين. تجنب استخدام بيانات عملاء حقيقية.
